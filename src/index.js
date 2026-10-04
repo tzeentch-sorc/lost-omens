@@ -42,6 +42,11 @@ const router = createHashRouter([
     view: 'golarion_heroes',
   },
   {
+    path: '/requests/golarion_heroes',
+    panel: 'requests',
+    view: 'golarion_heroes',
+  },
+  {
     path: '/campaign/ouroboros',
     panel: 'campaign',
     view: 'ouroboros',

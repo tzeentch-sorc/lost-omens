@@ -17,7 +17,7 @@ export const DEBUG_MODE = config.DEBUG_MODE ||
         "HG": "all",
         "BW": "all",
         "VU": "all",
-        "RCG": "all"
+        "RCG": "no"
     };
 export const DEBUG_VK_IDS = config.DEBUG_VK_IDS ||
     {
@@ -55,6 +55,7 @@ export const LOCharacter = '/char/lost_omens';
 export const LOCampaign = '/campaign/lost_omens';
 export const HGCharacter = '/char/golarion_heroes';
 export const HGCampaign = '/campaign/golarion_heroes';
+export const HGRequests = '/requests/golarion_heroes';
 export const SFCharacter = '/char/ouroboros';
 export const SFCampaign = '/campaign/ouroboros';
 export const SMCharacter = '/char/silver_marshes';
@@ -214,13 +215,30 @@ export const RGTransactionsChar = "&entry.1071171589=";
 // ===== Golarion Heroes (Pathfinder 1 edition) =====
 // ----- Spreadsheet -----
 export const HGSpreadSheetID = config.GolarionHeroes.Mirror; //HG Geekmo Mirror
-export const HGMastersSheetID = config.GolarionHeroes.Masters; //sheet "gms"
+export const HGMastersSheetID = config.GolarionHeroes.Masters; //sheet "masters"
+export const HGBuildsSheetID = config.GolarionHeroes.Builds; //sheet "builds"
+export const HGCharactersSheetID = config.GolarionHeroes.Characters; //sheet "characters"
+export const HGPlayersSheetID = config.GolarionHeroes.Players; //sheet "players"
+export const HGInventorySheetID = config.GolarionHeroes.Inventory; //sheet "inventory"
+export const HGTransactionsSheetID = config.GolarionHeroes.Transactions; //sheet "transactions"
 
 // ----- Additional info -----
 export const HGArticleLink = 'https://vk.com/@geekmo-pathfinder-campaign';
 export const HGArticleImage = '/images/hg_banner_article.png';
 export const HGNoCharsCaption = 'Добро пожаловать к «Героям Голариона»!';
 export const HGNoCharsDescription = 'Введение в мир Голариона 1й редакции';
+
+// ----- Forms -----
+export const HGLvlupLink = 'https://docs.google.com/forms/d/e/1FAIpQLSd1SlV-Yk25S69RuOqr9o91y4kC7UJhxW3uGzcfaovdvmhExg/viewform';
+export const HGLvlupChar = "&entry.1897028115=";
+export const HGLvlupLevel = "&entry.117943981=";
+
+export const HGAddItemLink = "https://docs.google.com/forms/d/e/1FAIpQLSeN27CBE0frxKel-kF194gGjvNTD23Ry819kdAEQ3eVHYptEg/viewform";
+export const HGAddItemChar = "&entry.798702293=";
+
+export const HGCreateLink = 'https://docs.google.com/forms/d/e/1FAIpQLSdOYs2sWVam4aBXihgKjQcSs58hJik1xouFU60jP4GvB2G3MA/viewform';
+export const HGCreatePlayer = "&entry.2072139519=";
+export const HGCreateVK = "&entry.806161759=";
 
 // ===== Ravnica (Dungeons and Dragons 5.5 edition) =====
 // ----- Spreadsheet -----
