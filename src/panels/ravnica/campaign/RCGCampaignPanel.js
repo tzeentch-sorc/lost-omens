@@ -6,7 +6,7 @@ import RCGPlayerInfoSettings from '../export_settings/RCGPlayerInfoSettings.js'
 import RCGMastersInfoSettings from '../export_settings/RCGMastersInfoSettings.js'
 
 import {
-	RCGCharacter, RCGCreateLink, RCGSite,
+	RCGCharacter, RCGSite,
 	RCGArticleLink, RCGArticleImage, RCGNoCharsCaption, RCGNoCharsDescription
 } from '../../../consts.js';
 
@@ -26,9 +26,9 @@ const campaign = {
 			<Button
 				size="m"
 				appearance="positive"
-				onClick={() => window.open(RCGCreateLink)}
+				onClick={() => window.open(RCGSite)}
 			>
-				Статья о создании персонажа
+				Наш сайт
 			</Button>),
 	},
 };

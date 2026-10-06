@@ -1,4 +1,5 @@
 import React from 'react';
+import { Button } from '@vkontakte/vkui';
 
 import CampaignPanel from '../../common/components/CampaignPanel.js';
 import HGPlayerInfoSettings from '../export_settings/HGPlayerInfoSettings.js'
@@ -6,7 +7,7 @@ import HGMastersInfoSettings from '../export_settings/HGMastersInfoSettings.js';
 
 import {
 	FormPreEnter, HGLvlupLink, HGLvlupChar,
-	HGLvlupLevel, HGCharacter, 
+	HGLvlupLevel, HGCharacter, HGCreateLink, HGCreatePlayer, HGCreateVK,
 	HGArticleLink, HGArticleImage, HGNoCharsCaption, HGNoCharsDescription
 } from '../../../consts.js';
 
@@ -16,14 +17,15 @@ function lvlupFormLink({ name, lvl }) {
 		HGLvlupLevel + (parseInt(lvl, 10) + 1);
 }
 
-function createPreEnteredNewCharLink(fetchedUser, link) {
-		var newLink = link + FormPreEnter +
-			HGCreatePlayer + `${fetchedUser?.last_name || ''} ${fetchedUser?.first_name || ''}`.trim() +
-			HGCreateVK + "vk.com/" + fetchedUser.screen_name;
-		return newLink;
-	}
+function createPreEnteredNewCharLink(fetchedUser) {
+	return HGCreateLink + FormPreEnter +
+		HGCreatePlayer + `${fetchedUser?.last_name || ''} ${fetchedUser?.first_name || ''}`.trim() +
+		HGCreateVK + "vk.com/" + (fetchedUser?.screen_name || '');
+}
 
-const campaign = {
+// Кнопка «Создать» подставляет в форму текущего пользователя,
+// поэтому описание кампании собирается внутри компонента, а не на уровне модуля.
+const createCampaign = (fetchedUser) => ({
 	key: 'HG',
 	characterRoute: HGCharacter,
 	playerInfoSettings: HGPlayerInfoSettings,
@@ -39,15 +41,15 @@ const campaign = {
 		action: <Button
 			size="m"
 			appearance="positive"
-			onClick={() => window.open(createPreEnteredNewCharLink(fetchedUser, HGCreateLink), "_blank")}
+			onClick={() => window.open(createPreEnteredNewCharLink(fetchedUser), "_blank")}
 		>
 			Создать
 		</Button>
 	},
-};
+});
 
 const HGCampaignPanel = ({ fetchedUser }) => (
-	<CampaignPanel fetchedUser={fetchedUser} campaign={campaign} />
+	<CampaignPanel fetchedUser={fetchedUser} campaign={createCampaign(fetchedUser)} />
 );
 
 export default HGCampaignPanel;

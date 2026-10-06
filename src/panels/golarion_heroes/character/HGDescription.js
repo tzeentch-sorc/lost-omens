@@ -53,7 +53,7 @@ const HGDescription = ({ imageSrc, fullname, description, race, subrace }) => {
                     <Accordion.Content>
                         <Div style={infoStyle}>
                             <ContentCard
-                                overTitle={backstory}
+                                overTitle={`BACKSTORY`}
                                 title={`${fullname}, ${race} (${subrace})`}
                                 description={description}
                                 caption={`CAPTION`}

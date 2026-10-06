@@ -206,7 +206,6 @@ const HGCharacter = () => {
 				<Marquee text={charName} speed={5} repeat={2} rightPadding={70} />
 			</PanelHeader>
 			<SplitLayout>
-				{modal}
 				<SplitCol>
 					<HGMainInfo
 						gold={gold}

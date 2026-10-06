@@ -17,7 +17,7 @@ export const DEBUG_MODE = config.DEBUG_MODE ||
         "HG": "all",
         "BW": "all",
         "VU": "all",
-        "RCG": "no"
+        "RCG": "all"
     };
 export const DEBUG_VK_IDS = config.DEBUG_VK_IDS ||
     {
@@ -254,7 +254,7 @@ export const RCGExperienceInfoSheetID = config.Ravnica.ExperienceInfo; //sheet "
 
 // ----- Additional info -----
 export const RCGArticleLink = 'https://vk.ru/@geekmo-megakampaniya-dampd-2024-v-geekmo-ravnika-gorod-gildii';
-export const RCGCreateLink = 'https://vk.ru/club241084272';
+export const RCGClubLink = 'https://vk.ru/club241084272';
 export const RCGArticleImage = '/images/rcg_banner.jpg';
 export const RCGNoCharsCaption = 'Добро пожаловать в «Равнику»!';
 export const RCGNoCharsDescription = 'Знакомство с мегакампанией';

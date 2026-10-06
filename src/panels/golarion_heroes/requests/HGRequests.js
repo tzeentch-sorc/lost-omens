@@ -80,7 +80,7 @@ const HGRequests = () => {
             <SplitLayout>
                 <SplitCol>
                     <Group mode='card'>
-                        <RCGRequestsTabPanel
+                        <HGRequestsTabPanel
                             selected={selected}
                             setSelected={setSelected}
                         />

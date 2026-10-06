@@ -5,9 +5,16 @@ import * as logger from './Logger.js';
 
 // Мастера кампании: в таблице лежат только VK id, имена и аватарки отдаёт VK.
 // Локально bridge недоступен, поэтому подставляется мок из config.json.
+// users.get принимает только id или screen_name, а мастера иногда записаны ссылкой
+// (у Героев Голариона — https://vk.ru/<screen_name>): ссылку обрезаем до последнего сегмента.
+const toUserId = (id) => String(id ?? '')
+    .trim()
+    .replace(/^(https?:\/\/)?((www|m)\.)?vk\.(com|ru)\//i, '')
+    .replace(/\/+$/, '');
+
 export async function getMasters(mastersSettings) {
     const masterData = await mastersSettings.getQueryAll();
-    const userIds = masterData.map(elem => elem.id).join(', ');
+    const userIds = masterData.map(elem => toUserId(elem.id)).join(', ');
     logger.log("masterData: ", masterData);
     logger.log("userIds: ", userIds);
 
