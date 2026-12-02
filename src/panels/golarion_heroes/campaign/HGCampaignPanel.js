@@ -32,7 +32,7 @@ const createCampaign = (fetchedUser) => ({
 	mastersInfoSettings: HGMastersInfoSettings,
 	keepsPlayerParam: true,
 	lvlupFormLink,
-	extraButton: { text: 'Доска Авроры', link: "" },
+	extraButton: { text: 'Справочник', link: "https://docs.google.com/spreadsheets/d/1L2_VKosCXneCDG-56gscKMREXhzVjwBDDwIaWYZZoos" },
 	noChars: {
 		articleLink: HGArticleLink,
 		articleImage: HGArticleImage,
@@ -46,10 +46,14 @@ const createCampaign = (fetchedUser) => ({
 			Создать
 		</Button>
 	},
+	showPrio: false,
 });
 
 const HGCampaignPanel = ({ fetchedUser }) => (
-	<CampaignPanel fetchedUser={fetchedUser} campaign={createCampaign(fetchedUser)} />
+	<CampaignPanel 
+		fetchedUser={fetchedUser} 
+		campaign={createCampaign(fetchedUser)}
+	 />
 );
 
 export default HGCampaignPanel;

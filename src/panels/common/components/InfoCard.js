@@ -5,7 +5,7 @@ import {
     Icon28CrownOutline, Icon24BookmarkOutline, Icon28CalendarOutline, Icon28HistoryForwardOutline
 } from '@vkontakte/icons'
 
-const InfoCard = ({ date, prio, adventure }) => {
+const InfoCard = ({ date, prio, adventure, showPrio = true }) => {
 
     return (
         <>
@@ -21,7 +21,7 @@ const InfoCard = ({ date, prio, adventure }) => {
                     </Group>
                 </Card>
             </CardGrid>
-            <CardGrid key="infoBlock2" id="infoBlock2" size='m' padding>
+            {showPrio &&<CardGrid key="infoBlock2" id="infoBlock2" size='m' padding>
                 <Card mode="plain">
                     <Group header={<Header size="m">Приоритет</Header>} mode="plain">
                         <SimpleCell before={<Icon28CrownOutline width={24} height={24} />}>
@@ -36,7 +36,7 @@ const InfoCard = ({ date, prio, adventure }) => {
                         </SimpleCell>
                     </Group>
                 </Card>
-            </CardGrid>
+            </CardGrid>}
         </>
     )
 }
