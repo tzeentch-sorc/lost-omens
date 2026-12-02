@@ -8,19 +8,23 @@ const HGTransactionsSettings = new QuerySettings({
 	gid: HGTransactionsSheetID, //sheet "transactions" 
 	headrow: 1,
 	fields: {
-		approved: "Подтверждено",
-		rep: "Репутация",
-		activity: "Описание",
-		name: "Персонаж",
-		money: "Изменение золота",
-		new: "Новая?",
-		comment: "Комментарий"
+		char: "Character",
+		what: "What",
+		items: "Items",
+		status: "Status",
+		comment: "GM comment",
+		new: "New?"
 	},
 
 	columns: {
-		approved: 0,  rep: 1, activity: 2, name: 3, money: 4, new: 5, comment: 6
+		char: 0,
+		what: 1,
+		items: 2,
+		status: 3,
+		comment: 4,
+		new: 5
 	},
-	range: "A2:G",
+	range: "A2:F",
 });
 
 export default HGTransactionsSettings;

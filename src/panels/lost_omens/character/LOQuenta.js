@@ -2,7 +2,6 @@ import React from "react";
 import {
     Accordion,
     Div,
-    Text,
     Group,
     Spacing,
 } from "@vkontakte/vkui";
@@ -32,9 +31,7 @@ const LOQuenta = ({ text }) => {
                         expanded={openId === id}
                         onChange={(e) => (e ? setOpenId(id) : setOpenId(null))}
                     >
-                        <Accordion.Summary iconPosition="before">
-                            <Text weight="medium">{title}</Text>
-                        </Accordion.Summary>
+                        <Accordion.Summary iconPosition="before"><b>{title}</b></Accordion.Summary>
                         <Accordion.Content>
                             <Div className="loquenta-info">
                                 <TextWithLinks text={text} />

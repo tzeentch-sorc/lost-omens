@@ -5,6 +5,7 @@ import {
 } from '@vkontakte/vkui';
 
 import { renderTextWithActions } from '../../../util/RenderTextWithActions.js';
+import '../../common/css/CharacterSectionSurface.css';
 
 const HGFeats = ({ featlist }) => {
 
@@ -39,20 +40,18 @@ const HGFeats = ({ featlist }) => {
     }
 
     return (
-        <Group
-            id="feats"
-            mode="plain">
-
-            {data.map(
-
-                ({ id, title, detail }) => featlist[detail] && featlist[detail][0] != "" && (
-                    <SimpleCell multiline key={id}>
-                        <InfoRow header={<b>{title}</b>}>{featlist[detail].map(e => createFeatRow(e))}</InfoRow>
-                    </SimpleCell>
-                )
-            )}
-
-        </Group>);
+        <div className="character-section-surface">
+            <Group id="feats" mode="plain" separator="hide">
+                {data.map(
+                    ({ id, title, detail }) => featlist[detail] && featlist[detail][0] != "" && (
+                        <SimpleCell multiline key={id}>
+                            <InfoRow header={<b>{title}</b>}>{featlist[detail].map(e => createFeatRow(e))}</InfoRow>
+                        </SimpleCell>
+                    )
+                )}
+            </Group>
+        </div>
+    );
 
 };
 

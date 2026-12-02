@@ -61,13 +61,25 @@ const HGSpells = ({ spellist }) => {
         }
     ];
 
-    // Символы действий и ведущие дефисы не должны влиять на порядок сортировки.
-    const metaChars = /[♠♣♥♦★\-\s]+/g
+    function renderSpells(text) {
+        
+        if (!text) return null; // or return '', depending on your needs
+        const regex = /(\|)/g;
+        const parts = text.split(regex);
+        return parts.map((part) => {
+            const icon = " · ";
+            if (part == "|") {
+                // Create a new icon instance with a unique key
+                return icon;
+            }
+            return part;
+        });
+    };
 
     function createSpellRow(element) {
         return (
             <SimpleCell multiline key={element}>
-                <InfoRow>{renderTextWithActions(element)}</InfoRow>
+                <InfoRow>{renderSpells(element)}</InfoRow>
             </SimpleCell>
         );
     }
@@ -78,8 +90,8 @@ const HGSpells = ({ spellist }) => {
             id,
             title,
             content: spellist[detail].sort((a, b) => {
-                const cleanA = a.replace(metaChars, '').trim();
-                const cleanB = b.replace(metaChars, '').trim();
+                const cleanA = a.trim();
+                const cleanB = b.trim();
                 return cleanA.localeCompare(cleanB);
             }).map(e => createSpellRow(e))
         }));

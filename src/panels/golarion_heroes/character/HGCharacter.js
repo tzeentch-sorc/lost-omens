@@ -19,37 +19,37 @@ import HGQuenta from './HGQuenta.js';
 import HGInventorySettings from '../export_settings/HGInventorySettings.js'
 import HGCharBuildSettings from '../export_settings/HGCharBuildSettings.js'
 import HGCharInfoSettings from '../export_settings/HGCharInfoSettings.js'
+import HGProgressionSettings from '../export_settings/HGProgressionSettings.js'
 
 import '../../common/css/Character.css';
 
 import HGFeatPanel from './HGFeatPanel.js';
 import * as logger from '../../../util/Logger.js';
-import { getVkPhotoSrc } from '../../../util/GetVkPhotoSrc.js';
 import { renderTextWithActions } from '../../../util/RenderTextWithActions.js';
 
 import {
 	HGCampaign, VKToken, FormPreEnter,
 	HGAddItemLink, HGAddItemChar
 } from '../../../consts.js'
+import { use } from 'react';
 
 const HGCharacter = () => {
 
 	const routeNavigator = useRouteNavigator();
 	const [params, setParams] = useSearchParams();
 	const [inventory, setInventory] = useState([]);
-	const [tokens, setTokens] = useState(0);
-	const [room, setRoom] = useState("");
-	const [img, setImg] = useState();
 	const [fullname, setFullname] = useState("");
-	const [backstory, setBackstory] = useState("");
+	const [img, setImg] = useState();
 	const [description, setDescription] = useState("");
 	const [race, setRace] = useState("");
+	const [mult, setMult] = useState("");
+	const [arch, setArch] = useState("");
 	const [subrace, setSubRace] = useState("");
 	const [quenta, setQuenta] = useState("");
 	const [wealth, setWealth] = useState(0);
 	const [gold, setGold] = useState(0);
-	const [downtime, setDowntime] = useState(0);
-	const [experience, setExperience] = useState();
+	const [experience, setExperience] = useState(0);
+	const [to_lvlup, setToLvlup] = useState("∞");
 	const [level, setLevel] = useState();
 	const [spell_0, setSpell_0] = useState();
 	const [spell_1, setSpell_1] = useState();
@@ -82,7 +82,7 @@ const HGCharacter = () => {
 			Array.isArray(spell_6) && spell_6[0] !== "" ||
 			Array.isArray(spell_7) && spell_7[0] !== "" ||
 			Array.isArray(spell_8) && spell_8[0] !== "" ||
-			Array.isArray(spell_9) && spell_9[0] !== "" 
+			Array.isArray(spell_9) && spell_9[0] !== ""
 		);
 	}
 	function hasInventory() {
@@ -134,16 +134,33 @@ const HGCharacter = () => {
 	useEffect(() => {
 		async function fetchData() {
 			//попытка получить через spreadsheetApp
-			//получение золота, уровня, даунтайма и опыта
+			//получение золота, уровня, мультикласса, архетипов и опыта
 			let characterInfoData = await HGCharInfoSettings.getFilteredQuery("name", charName);
 			logger.log("character info data", characterInfoData);
 			setGold(characterInfoData[0].gold);
 			setExperience(characterInfoData[0].exp);
 			setLevel(characterInfoData[0].lvl);
-			
-			const url = await getVkPhotoSrc(characterInfoData[0].img_vk, VKToken);
-      		if (url) setImg(url);
-			if(characterInfoData[0].fullname){
+			setMult(characterInfoData[0].multiclass);
+			setArch(characterInfoData[0].archetypes)
+
+			//получение таблицы опыта
+			let progressionData = await HGProgressionSettings.getQueryAll();
+			logger.log("progression data", progressionData);
+			let nextLevelExp = progressionData
+				.map(({ exp }) => Number(exp))
+				.filter(exp => Number.isFinite(exp) && exp > characterInfoData[0].exp)
+				.reduce(
+					(closest, exp) => closest === undefined || exp < closest ? exp : closest,
+					undefined
+				);
+			setToLvlup(nextLevelExp === undefined ? 0 : nextLevelExp - characterInfoData[0].exp);
+
+			// получение данных для описания
+			if (characterInfoData[0].img_vk) {
+				const url = await getVkPhotoSrc(characterInfoData[0].img_vk, VKToken);
+				if (url) setImg(url);
+			}
+			if (characterInfoData[0].fullname) {
 				setFullname(characterInfoData[0].fullname);
 			} else {
 				setFullname(charName);
@@ -153,18 +170,18 @@ const HGCharacter = () => {
 
 			setDescription(characterInfoData[0].personality);
 			setQuenta(characterInfoData[0].quenta);
-			
-            //получение инвентаря
+
+			//получение инвентаря
 			let inventoryData = await HGInventorySettings.getFilteredQuery("owner", charName);
 			logger.log("inventory data", inventoryData);
 
 			if (inventoryData[0] && inventoryData[0].name) {
 				setInventory(inventoryData.sort((a, b) => b.cost - a.cost))
-				const totalCost = inventoryData.reduce((counter, elem) => counter + Number(elem.cost), 0);
+				const totalCost = inventoryData.reduce((counter, elem) => counter + Number(elem.cost)*Number(elem.count), 0);
 				setWealth(totalCost);
 			}
 
-			//получение черт, заклинаний, формул
+			//получение черт, заклинаний
 			let characterBuildData = await HGCharBuildSettings.getFilteredQuery("name", charName);
 			logger.log("character build data", characterBuildData);
 
@@ -183,10 +200,6 @@ const HGCharacter = () => {
 			setSpecial(characterBuildData[0].special.split(','));
 			setFeatClass(characterBuildData[0].feat_class.split(','));
 
-			// setPopout(<ScreenSpinner state="done">Успешно</ScreenSpinner>);
-			// setTimeout(() => setPopout(null), 1000);
-
-			logger.log("new", inventoryData);
 		}
 		fetchData().catch(console.error);
 
@@ -202,7 +215,7 @@ const HGCharacter = () => {
 
 	return (
 		<Panel nav='char'>
-			<PanelHeader className="panelHeader"  before={<PanelHeaderBack onClick={() => routeNavigator.replace(HGCampaign, { keepSearchParams: true })} />}>
+			<PanelHeader className="panelHeader" before={<PanelHeaderBack onClick={() => routeNavigator.replace(HGCampaign, { keepSearchParams: true })} />}>
 				<Marquee text={charName} speed={5} repeat={2} rightPadding={70} />
 			</PanelHeader>
 			<SplitLayout>
@@ -211,11 +224,13 @@ const HGCharacter = () => {
 						gold={gold}
 						experience={experience}
 						level={level}
+						multiclass={mult}
+						to_lvlup={to_lvlup}
 					/>
 					<Group mode="card">
 						<HGFeatPanel featlist={featlist()} />
-						<HGDescription room={room} imageSrc={img} fullname={fullname} description={description} race={race} subrace={subrace} />
-						<HGQuenta text={quenta} />
+						<HGDescription imageSrc={img} fullname={fullname} description={description} race={race} subrace={subrace} archetype={arch} />
+						{quenta && <HGQuenta text={quenta} />}
 					</Group>
 					<Group mode='card'>
 						<HGCharTabPanel

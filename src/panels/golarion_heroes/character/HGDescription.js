@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Div, Accordion, ContentCard } from '@vkontakte/vkui';
 import ColorThief from 'colorthief';
 
-const HGDescription = ({ imageSrc, fullname, description, race, subrace }) => {
+const HGDescription = ({ imageSrc, fullname, description, race, subrace, archetype }) => {
 
     const infoStyle = { color: 'var(--vkui--color_text_subhead)' };
     const cardBg = 'var(--vkui--color_background_content)';
@@ -53,10 +53,11 @@ const HGDescription = ({ imageSrc, fullname, description, race, subrace }) => {
                     <Accordion.Content>
                         <Div style={infoStyle}>
                             <ContentCard
-                                overTitle={`BACKSTORY`}
-                                title={`${fullname}, ${race} (${subrace})`}
+                                overTitle={archetype}
+                                title={subrace?`${fullname}, ${race} (${subrace})`:`${fullname}, ${race}`}
                                 description={description}
-                                caption={`CAPTION`}
+                                caption={//`CAPTION`
+                                    ""}
                                 src={imageSrc}
                                 imageObjectFit="contain"
                                 maxHeight={300}

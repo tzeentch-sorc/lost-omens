@@ -6,14 +6,18 @@ import {
 import { Icon28DocumentOutline } from "@vkontakte/icons";
 import { motion } from "framer-motion";
 import "../css/TextWithLinks.css";
+import "../css/CharacterSectionSurface.css";
 
 const TextWithLinks = ({ text }) => {
     const linkRegex = /(https?:\/\/[^\s]+)/g; 
     const parts = text.split(linkRegex); 
 
     return (
-        <div className="loquenta-column">
+        <div className="loquenta-column character-section-surface" lang="ru">
             {parts.map((part, i) => {
+                const content = part.trim();
+                if (!content) return null;
+
                 if (part.match(/^https?:\/\//)) {
                     const isGoogleDocs = part.includes(
                         "docs.google.com"
@@ -121,12 +125,13 @@ const TextWithLinks = ({ text }) => {
                 }
 
                 return (
-                    <Text
-                        key={i}
-                        className="loquenta-text"
-                    >
-                        {part}
-                    </Text>
+                    <div key={i} className="loquenta-prose">
+                        {content.split(/\r\n?|\n/).map(line => line.trim()).filter(Boolean).map((paragraph, index) => (
+                            <Text key={index} Component="p" className="loquenta-text">
+                                {paragraph}
+                            </Text>
+                        ))}
+                    </div>
                 );
             })}
         </div>
