@@ -8,7 +8,7 @@ import HGMastersInfoSettings from '../export_settings/HGMastersInfoSettings.js';
 import {
 	FormPreEnter, HGLvlupLink, HGLvlupChar,
 	HGLvlupLevel, HGCharacter, HGCreateLink, HGCreatePlayer, HGCreateVK,
-	HGArticleLink, HGArticleImage, HGNoCharsCaption, HGNoCharsDescription
+	HGArticleLink, HGArticleImage, HGNoCharsCaption, HGNoCharsDescription, HGPublicLink
 } from '../../../consts.js';
 
 function lvlupFormLink({ name, lvl }) {
@@ -32,7 +32,7 @@ const createCampaign = (fetchedUser) => ({
 	mastersInfoSettings: HGMastersInfoSettings,
 	keepsPlayerParam: true,
 	lvlupFormLink,
-	extraButton: { text: 'Справочник', link: "https://docs.google.com/spreadsheets/d/1L2_VKosCXneCDG-56gscKMREXhzVjwBDDwIaWYZZoos" },
+	extraButton: { text: 'Справочник', link: HGPublicLink },
 	noChars: {
 		articleLink: HGArticleLink,
 		articleImage: HGArticleImage,

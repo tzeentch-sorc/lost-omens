@@ -67,7 +67,10 @@
         "Players": 0,
         "Masters": 0,
         "Inventory": 0,
-        "Transactions": 0
+        "Transactions": 0,
+        "Requests": 0,
+        "Announcements": 0,
+        "Progression": 0
     },
     "BlueWaters": {
         "Mirror": "insert_your_mirror_id_here",

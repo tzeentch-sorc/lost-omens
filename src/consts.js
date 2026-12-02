@@ -221,12 +221,16 @@ export const HGCharactersSheetID = config.GolarionHeroes.Characters; //sheet "ch
 export const HGPlayersSheetID = config.GolarionHeroes.Players; //sheet "players"
 export const HGInventorySheetID = config.GolarionHeroes.Inventory; //sheet "inventory"
 export const HGTransactionsSheetID = config.GolarionHeroes.Transactions; //sheet "transactions"
+export const HGRequestsSheetID = config.GolarionHeroes.Requests; //sheet "requests"
+export const HGAnnouncementsSheetID = config.GolarionHeroes.Announcements; //sheet "announcements"
+export const HGProgressionSheetID = config.GolarionHeroes.Progression; //sheet "progression"
 
 // ----- Additional info -----
 export const HGArticleLink = 'https://vk.com/@geekmo-pathfinder-campaign';
 export const HGArticleImage = '/images/hg_banner_article.png';
 export const HGNoCharsCaption = 'Добро пожаловать к «Героям Голариона»!';
 export const HGNoCharsDescription = 'Введение в мир Голариона 1й редакции';
+export const HGPublicLink = 'https://docs.google.com/spreadsheets/d/1L2_VKosCXneCDG-56gscKMREXhzVjwBDDwIaWYZZoos';
 
 // ----- Forms -----
 export const HGLvlupLink = 'https://docs.google.com/forms/d/e/1FAIpQLSd1SlV-Yk25S69RuOqr9o91y4kC7UJhxW3uGzcfaovdvmhExg/viewform';
