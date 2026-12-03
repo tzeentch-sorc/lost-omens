@@ -8,7 +8,7 @@ const HGTransactionsSettings = new QuerySettings({
 	gid: HGTransactionsSheetID, //sheet "transactions" 
 	headrow: 1,
 	fields: {
-		char: "Character",
+		name: "Character",
 		what: "What",
 		items: "Items",
 		status: "Status",
@@ -17,7 +17,7 @@ const HGTransactionsSettings = new QuerySettings({
 	},
 
 	columns: {
-		char: 0,
+		name: 0,
 		what: 1,
 		items: 2,
 		status: 3,

@@ -10,6 +10,8 @@ import HGRequestsTabPanel from './HGRequestsTabPanel.js';
 import HGTransactionsWall from './HGTransactionsWall.js';
 
 import HGTransactionsSettings from '../export_settings/HGTransactionsSettings.js'
+import HGRequestsSettings from '../export_settings/HGRequestsSettings.js'
+import HGAnnouncementsSettings from '../export_settings/HGAnnouncementsSettings.js'
 
 import { HGCharacter } from '../../../consts.js'
 import * as logger from '../../../util/Logger.js';
@@ -27,14 +29,19 @@ const HGRequests = () => {
     const charName = params.get('CharName');
     
     const [transactions, setTransactions] = useState([]);
-    const [downtime, setDowntime] = useState([]);
+    const [lvlups, setLvlups] = useState([]);
+    const [announcements, setAnnouncements] = useState([]);
 
     function hasTransactions() {
         return (transactions.length > 0);
     }
 
-    function hasDowntime() {
-        return (downtime.length > 0);
+    function hasLvlups() {
+        return (lvlups.length > 0);
+    }
+
+    function hasAnnouncements() {
+        return (announcements.length > 0);
     }
 
     function renderSelectedTab() {
@@ -45,11 +52,17 @@ const HGRequests = () => {
                 ) : (
                     <TransactionsPlaceholder text="Зато не обанкротился (пока)" />
                 );
-            case 'downtime':
-                return hasDowntime() ? (
-                    ""
+            case 'lvlup':
+                return hasLvlups() ? (
+                    <HGTransactionsWall transactions={transactions}/>
                 ) : (
-                    ""
+                    <TransactionsPlaceholder text="Зато не обанкротился (пока)" />
+                );
+            case 'announcements':
+                return hasAnnouncements() ? (
+                    <HGTransactionsWall transactions={transactions}/>
+                ) : (
+                    <TransactionsPlaceholder text="Зато не обанкротился (пока)" />
                 );
             default:
                 return null;
@@ -65,6 +78,18 @@ const HGRequests = () => {
             logger.log("transactions data", transactionsData);
 
             setTransactions(transactionsData);
+
+            //получение левелапов
+            let lvlupsData = await HGRequestsSettings.getFilteredQuery("name", charName);
+            logger.log("lvlups data", lvlupsData);
+
+            setLvlups(lvlupsData);
+
+            //получение объявлений
+            let announcementsData = await HGAnnouncementsSettings.getFilteredQuery("name", charName);
+            logger.log("announcements data", announcementsData);
+
+            setAnnouncements(announcementsData);
 
             setPopout(<ScreenSpinner state="done">Успешно</ScreenSpinner>);
             setTimeout(() => setPopout(null), 1000);

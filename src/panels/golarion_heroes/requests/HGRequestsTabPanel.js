@@ -13,6 +13,16 @@ const tabs = [
         id: 'transactions',
         title: 'Транзакции',
         icon: <Icon28MoneyTransferOutline width={24} height={24} color={FavouriteColor} style={glow} />,
+    },
+    {
+        id: 'lvlup',
+        title: 'Повышения',
+        icon: <Icon28ClockOutline width={24} height={24} color={FavouriteColor} style={glow} />,
+    },
+    {
+        id: 'announcements',
+        title: 'Объявления',
+        icon: <Icon28ClockOutline width={24} height={24} color={FavouriteColor} style={glow} />,
     }
 ];
 

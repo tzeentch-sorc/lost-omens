@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
 	Panel, Group, PanelHeaderBack, PanelHeader,
 	SplitCol, SplitLayout, Div, ModalRoot, ModalPage, ModalPageHeader,
-	List, SimpleCell, InfoRow, Cell, Title, Text, Separator
+	List, SimpleCell, InfoRow, Cell, Title, Text, Separator, Button
 } from '@vkontakte/vkui';
 import { useSearchParams, useRouteNavigator } from '@vkontakte/vk-mini-apps-router';
 
@@ -29,7 +29,7 @@ import { renderTextWithActions } from '../../../util/RenderTextWithActions.js';
 
 import {
 	HGCampaign, VKToken, FormPreEnter,
-	HGAddItemLink, HGAddItemChar
+	HGAddItemLink, HGAddItemChar, HGRequests
 } from '../../../consts.js'
 import { use } from 'react';
 
@@ -128,6 +128,12 @@ const HGCharacter = () => {
 		}
 	};
 
+	const openRequests = (element) => {
+		params.set('CharName', element);
+		setParams(params);
+		routeNavigator.push(HGRequests, { keepSearchParams: true });
+	}
+
 	const [activeModal, setActiveModal] = useState(null);
 
 
@@ -177,7 +183,7 @@ const HGCharacter = () => {
 
 			if (inventoryData[0] && inventoryData[0].name) {
 				setInventory(inventoryData.sort((a, b) => b.cost - a.cost))
-				const totalCost = inventoryData.reduce((counter, elem) => counter + Number(elem.cost)*Number(elem.count), 0);
+				const totalCost = inventoryData.reduce((counter, elem) => counter + Number(elem.cost) * Number(elem.count), 0);
 				setWealth(totalCost);
 			}
 
@@ -232,6 +238,21 @@ const HGCharacter = () => {
 						<HGDescription imageSrc={img} fullname={fullname} description={description} race={race} subrace={subrace} archetype={arch} />
 						{quenta && <HGQuenta text={quenta} />}
 					</Group>
+					<Div style={{
+						paddingLeft: 16,
+						display: 'grid',
+						gridTemplateColumns: '1fr',
+						gap: 8,
+					}}>
+						 <Button
+								stretched
+								appearance={'positive'}
+								size="l"
+								onClick={() => openRequests(charName)}
+							>
+								Заявки
+							</Button>
+					</Div>
 					<Group mode='card'>
 						<HGCharTabPanel
 							selected={selected}
