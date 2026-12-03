@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-    SimpleCell,
+    SimpleCell, Div, Button,
     Header, Group, CardGrid, Card
 } from '@vkontakte/vkui';
 import {
@@ -9,7 +9,7 @@ import {
 } from '@vkontakte/icons'
 
 
-const HGMainInfo = ({ gold, experience, level, multiclass, to_lvlup }) => {
+const HGMainInfo = ({ charName, gold, experience, level, multiclass, to_lvlup, openRequests }) => {
 
     return (
         <Group mode='card' header={<Header size="s">Ресурсы и опыт персонажа</Header>}>
@@ -40,6 +40,21 @@ const HGMainInfo = ({ gold, experience, level, multiclass, to_lvlup }) => {
                     </SimpleCell>
                 </Card>
             </CardGrid>
+            <Div style={{
+                paddingLeft: 16,
+                display: 'grid',
+                gridTemplateColumns: '1fr',
+                gap: 8,
+            }}>
+                <Button
+                    stretched
+                    appearance={'positive'}
+                    size="l"
+                    onClick={() => openRequests(charName)}
+                >
+                    Заявки
+                </Button>
+            </Div>
         </Group>)
 }
 

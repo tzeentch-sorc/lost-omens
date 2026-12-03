@@ -11,7 +11,7 @@ const HGAnnouncementsSettings = new QuerySettings({
 		name: "char",
 		title: "title",
 		announcement: "announcement",
-		comment: "comment",
+		note: "comment",
 		status: "is_approved",
 		comment: "masters_comment"
 	},
@@ -20,7 +20,7 @@ const HGAnnouncementsSettings = new QuerySettings({
 		name: 0,
 		title: 1,
 		announcement: 2,
-		comment: 3,
+		note: 3,
 		status: 4,
 		comment: 5
 	},

@@ -8,6 +8,8 @@ import { useSearchParams, useRouteNavigator } from '@vkontakte/vk-mini-apps-rout
 
 import HGRequestsTabPanel from './HGRequestsTabPanel.js';
 import HGTransactionsWall from './HGTransactionsWall.js';
+import HGAnnouncementsWall from './HGAnnouncementsWall.js';
+import HGRequestsWall from './HGRequestsWall.js';
 
 import HGTransactionsSettings from '../export_settings/HGTransactionsSettings.js'
 import HGRequestsSettings from '../export_settings/HGRequestsSettings.js'
@@ -48,19 +50,21 @@ const HGRequests = () => {
         switch (selected) {
             case 'transactions':
                 return hasTransactions() ? (
-                    <HGTransactionsWall transactions={transactions}/>
+                    //<HGTransactionsWall transactions={transactions}/>
+                    <TransactionsPlaceholder text="Зато не обанкротился (пока)" />
                 ) : (
                     <TransactionsPlaceholder text="Зато не обанкротился (пока)" />
                 );
             case 'lvlup':
                 return hasLvlups() ? (
-                    <HGTransactionsWall transactions={transactions}/>
+                    //<HGRequestsWall requests={requests}/>
+                    <TransactionsPlaceholder text="Зато не обанкротился (пока)" />
                 ) : (
                     <TransactionsPlaceholder text="Зато не обанкротился (пока)" />
                 );
             case 'announcements':
                 return hasAnnouncements() ? (
-                    <HGTransactionsWall transactions={transactions}/>
+                    <HGAnnouncementsWall announcements={announcements}/>
                 ) : (
                     <TransactionsPlaceholder text="Зато не обанкротился (пока)" />
                 );
@@ -74,6 +78,7 @@ const HGRequests = () => {
             //попытка получить через spreadsheetApp
 
             //получение транзакций
+            /*
             let transactionsData = await HGTransactionsSettings.getFilteredQuery("name", charName);
             logger.log("transactions data", transactionsData);
 
@@ -83,7 +88,7 @@ const HGRequests = () => {
             let lvlupsData = await HGRequestsSettings.getFilteredQuery("name", charName);
             logger.log("lvlups data", lvlupsData);
 
-            setLvlups(lvlupsData);
+            setLvlups(lvlupsData);*/
 
             //получение объявлений
             let announcementsData = await HGAnnouncementsSettings.getFilteredQuery("name", charName);

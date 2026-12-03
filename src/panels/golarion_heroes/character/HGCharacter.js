@@ -227,32 +227,19 @@ const HGCharacter = () => {
 			<SplitLayout>
 				<SplitCol>
 					<HGMainInfo
+						charName={charName}
 						gold={gold}
 						experience={experience}
 						level={level}
 						multiclass={mult}
 						to_lvlup={to_lvlup}
+						openRequests={openRequests}
 					/>
 					<Group mode="card">
 						<HGFeatPanel featlist={featlist()} />
 						<HGDescription imageSrc={img} fullname={fullname} description={description} race={race} subrace={subrace} archetype={arch} />
 						{quenta && <HGQuenta text={quenta} />}
 					</Group>
-					<Div style={{
-						paddingLeft: 16,
-						display: 'grid',
-						gridTemplateColumns: '1fr',
-						gap: 8,
-					}}>
-						 <Button
-								stretched
-								appearance={'positive'}
-								size="l"
-								onClick={() => openRequests(charName)}
-							>
-								Заявки
-							</Button>
-					</Div>
 					<Group mode='card'>
 						<HGCharTabPanel
 							selected={selected}
