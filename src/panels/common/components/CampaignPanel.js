@@ -177,6 +177,7 @@ const CampaignPanel = ({ fetchedUser, campaign }) => {
 															stretched
 															appearance={showPrio ? 'negative' : 'positive'}
 															size="l"
+															after={extraButton.icon}
 															onClick={() => window.open(extraButton.link, '_blank')}
 														>
 															{extraButton.text}

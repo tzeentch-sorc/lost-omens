@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-    Icon28ClockOutline, Icon28MoneyTransferOutline
+    Icon24SubscriptionsOutline, Icon28MoneyTransferOutline, Icon48SwipeUp
 } from '@vkontakte/icons'
 import { FavouriteColor } from '../../../consts.js';
 
@@ -17,12 +17,12 @@ const tabs = [
     {
         id: 'lvlup',
         title: 'Повышения',
-        icon: <Icon28ClockOutline width={24} height={24} color={FavouriteColor} style={glow} />,
+        icon: <Icon48SwipeUp width={24} height={24} color={FavouriteColor} style={glow} />,
     },
     {
         id: 'announcements',
         title: 'Объявления',
-        icon: <Icon28ClockOutline width={24} height={24} color={FavouriteColor} style={glow} />,
+        icon: <Icon24SubscriptionsOutline width={24} height={24} color={FavouriteColor} style={glow} />,
     }
 ];
 

@@ -11,6 +11,10 @@ import {
 	HGArticleLink, HGArticleImage, HGNoCharsCaption, HGNoCharsDescription, HGPublicLink
 } from '../../../consts.js';
 
+import {
+    Icon12ArrowUpRightOutSquareOutline
+} from '@vkontakte/icons'
+
 function lvlupFormLink({ name, lvl }) {
 	return HGLvlupLink + FormPreEnter +
 		HGLvlupChar + name +
@@ -32,7 +36,7 @@ const createCampaign = (fetchedUser) => ({
 	mastersInfoSettings: HGMastersInfoSettings,
 	keepsPlayerParam: true,
 	lvlupFormLink,
-	extraButton: { text: 'Справочник', link: HGPublicLink },
+	extraButton: { text: 'Справочник', link: HGPublicLink, icon: <Icon12ArrowUpRightOutSquareOutline width={14} height={14} /> },
 	noChars: {
 		articleLink: HGArticleLink,
 		articleImage: HGArticleImage,
@@ -41,6 +45,7 @@ const createCampaign = (fetchedUser) => ({
 		action: <Button
 			size="m"
 			appearance="positive"
+			after={<Icon12ArrowUpRightOutSquareOutline width={14} height={14}/>}
 			onClick={() => window.open(createPreEnteredNewCharLink(fetchedUser), "_blank")}
 		>
 			Создать
