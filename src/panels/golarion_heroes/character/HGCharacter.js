@@ -21,6 +21,8 @@ import HGCharBuildSettings from '../export_settings/HGCharBuildSettings.js'
 import HGCharInfoSettings from '../export_settings/HGCharInfoSettings.js'
 import HGProgressionSettings from '../export_settings/HGProgressionSettings.js'
 
+import { getVkPhotoSrc } from '../../../util/GetVkPhotoSrc';
+
 import '../../common/css/Character.css';
 
 import HGFeatPanel from './HGFeatPanel.js';
@@ -31,7 +33,6 @@ import {
 	HGCampaign, VKToken, FormPreEnter,
 	HGAddItemLink, HGAddItemChar, HGRequests
 } from '../../../consts.js'
-import { use } from 'react';
 
 const HGCharacter = () => {
 
