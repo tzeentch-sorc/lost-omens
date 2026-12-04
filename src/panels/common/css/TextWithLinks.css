@@ -3,9 +3,19 @@
 }
 
 .loquenta-column {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: 16px;
+    padding: 16px;
+}
+
+.loquenta-prose,
+.loquenta-link-wrapper {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 75ch;
+    margin-inline: auto;
 }
 
 .loquenta-link-wrapper {
@@ -68,10 +78,25 @@
     color: var(--vkui--color_text_secondary);
 }
 
-.loquenta-text {
-    
-    line-height: 1.6;
+.loquenta-prose {
+    display: grid;
+    gap: 0.65em;
+}
+
+.loquenta-prose .loquenta-text {
+    margin: 0;
+    line-height: 1.65;
+    text-indent: 1em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    hyphens: auto;
     color: var(--vkui--color_text_primary);
+}
+
+@container (min-width: 36rem) {
+    .loquenta-prose .loquenta-text {
+        text-align: justify;
+    }
 }
 
 .loquenta-pulse {

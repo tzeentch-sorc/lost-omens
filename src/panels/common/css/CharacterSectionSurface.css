@@ -1,0 +1,5 @@
+.character-section-surface {
+    border-radius: 8px;
+    background-color: var(--vkui--color_background_content);
+    box-shadow: 0 4px 12px var(--vkui--color_image_placeholder_alpha);
+}

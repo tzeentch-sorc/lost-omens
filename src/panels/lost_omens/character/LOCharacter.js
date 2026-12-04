@@ -253,7 +253,7 @@ const LOCharacter = () => {
 
 			if (inventoryData[0] && inventoryData[0].name) {
 				setInventory(inventoryData.sort((a, b) => b.cost - a.cost))
-				const totalCost = inventoryData.reduce((counter, elem) => counter + Number(elem.cost), 0);
+				const totalCost = inventoryData.reduce((counter, elem) => counter + Number(elem.cost)*Number(elem.count), 0);
 				setWealth(totalCost);
 			}
 

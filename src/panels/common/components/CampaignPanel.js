@@ -30,12 +30,13 @@ const CampaignPanel = ({ fetchedUser, campaign }) => {
 		characterRoute,
 		playerInfoSettings,
 		mastersInfoSettings,
-		classIcons={},
+		classIcons = {},
 		keepsPlayerParam = false,
 		lvlupFormLink,
 		prioritiesText,
 		extraButton,
 		noChars,
+		showPrio = true,
 	} = campaign;
 
 	const routeNavigator = useRouteNavigator();
@@ -154,15 +155,36 @@ const CampaignPanel = ({ fetchedUser, campaign }) => {
 								<SplitCol>
 									{date && prio && advName &&
 										<Group header={<Header size="s">Информация игрока</Header>} mode="plain" padding='s'>
-											<InfoCard date={date} prio={prio} adventure={advName} />
+											<InfoCard date={date} prio={prio} adventure={advName} showPrio={showPrio} />
 											<Spacing size={4} />
-											<Div style={{ paddingLeft: 16, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-												<Priorities setPopout={setPopout} priorities={priorities} appearance='neutral' text={prioritiesText} />
-												{extraButton &&
-													<Button stretched appearance="negative" size="l" onClick={() => { window.open(extraButton.link, "_blank") }}>
-														{extraButton.text}
-													</Button>}
-											</Div>
+											{(showPrio || extraButton) && (
+												<Div style={{
+													paddingLeft: 16,
+													display: 'grid',
+													gridTemplateColumns: showPrio && extraButton ? '1fr 1fr' : '1fr',
+													gap: 8,
+												}}>
+													{showPrio && (
+														<Priorities
+															setPopout={setPopout}
+															priorities={priorities}
+															appearance="neutral"
+															text={prioritiesText}
+														/>
+													)}
+													{extraButton && (
+														<Button
+															stretched
+															appearance={showPrio ? 'negative' : 'positive'}
+															size="l"
+															after={extraButton.icon}
+															onClick={() => window.open(extraButton.link, '_blank')}
+														>
+															{extraButton.text}
+														</Button>
+													)}
+												</Div>
+											)}
 										</Group>
 									}
 									<Header size="s">Ваши персонажи</Header>

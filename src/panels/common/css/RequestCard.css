@@ -1,0 +1,60 @@
+.request-card-details {
+    container-type: inline-size;
+    display: grid;
+    gap: 8px;
+    margin-block: 4px 8px;
+    font-size: 16px;
+    line-height: 1.375;
+    overflow-wrap: anywhere;
+}
+
+.request-card-details__summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.request-card-details__stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 3px 9px;
+    border: 1px solid var(--vkui--color_separator_primary);
+    border-radius: 8px;
+}
+
+.request-card-details__row {
+    display: grid;
+    gap: 1px 12px;
+}
+
+.request-card-details__label {
+    color: var(--vkui--color_text_secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.request-card-details__hint {
+    display: inline-block;
+    font-weight: 400;
+}
+
+.request-card-details__value {
+    min-width: 0;
+    white-space: pre-line;
+}
+
+@container (min-width: 480px) {
+    .request-card-details__row {
+        grid-template-columns: 160px minmax(0, 1fr);
+    }
+
+    .request-card-details__row > .request-card-details__label {
+        line-height: 22px;
+    }
+
+    .request-card-details__hint {
+        display: block;
+        line-height: 1.35;
+    }
+}
