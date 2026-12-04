@@ -125,8 +125,8 @@ const HGTransactionsWall = ({ transactions, charName }) => {
         'Отклонено': STATUS.REJECTED,
     };
 
-    const oldT = transactions.filter(e => e.new == "FALSE");
-    const newT = transactions.filter(e => e.new == "TRUE");
+    const oldT = transactions.filter(e => e.new !== "TRUE");
+    const newT = transactions.filter(e => e.new === "TRUE");
 
     const transIds = useRef(new WeakMap());
 

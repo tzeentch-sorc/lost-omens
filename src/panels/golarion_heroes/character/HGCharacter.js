@@ -12,6 +12,7 @@ import Marquee from '../../common/components/Marquee.js';
 import HGCharTabPanel from './HGCharTabPanel.js';
 import HGSpells from './HGSpells.js';
 import Inventory from '../../common/components/Inventory.js';
+import AddItem from '../../common/components/AddItem.js';
 import HGMainInfo from './HGMainInfo.js';
 import HGDescription from './HGDescription.js';
 import HGQuenta from './HGQuenta.js';
@@ -50,7 +51,7 @@ const HGCharacter = () => {
 	const [wealth, setWealth] = useState(0);
 	const [gold, setGold] = useState(0);
 	const [experience, setExperience] = useState(0);
-	const [to_lvlup, setToLvlup] = useState("∞");
+	const [to_lvlup, setToLvlup] = useState(null);
 	const [level, setLevel] = useState();
 	const [spell_0, setSpell_0] = useState();
 	const [spell_1, setSpell_1] = useState();
@@ -101,23 +102,28 @@ const HGCharacter = () => {
 
 	function createAddItemLink(charName, link) {
 		var newLink = link + FormPreEnter +
-			HGAddItemChar + charName;
+			HGAddItemChar + encodeURIComponent(charName);
 		return newLink;
 	};
 
 	function renderSelectedTab() {
 		switch (selected) {
-			case 'inventory':
+			case 'inventory': {
+				const addItemLink = charName ? createAddItemLink(charName, HGAddItemLink) : undefined;
 				return hasInventory() ? (
 					<Inventory
 						inventory={inventory}
 						totalWealth={wealth}
-						addItemLink={createAddItemLink(charName, HGAddItemLink)}
+						addItemLink={addItemLink}
 						renderName={renderTextWithActions}
 					/>
 				) : (
-					<InventoryPlaceholder />
+					<>
+						{addItemLink && <AddItem link={addItemLink} />}
+						<InventoryPlaceholder />
+					</>
 				);
+			}
 			case 'spells':
 				return hasSpells() ? (
 					<HGSpells spellist={spellist()} />
@@ -153,14 +159,14 @@ const HGCharacter = () => {
 			//получение таблицы опыта
 			let progressionData = await HGProgressionSettings.getQueryAll();
 			logger.log("progression data", progressionData);
-			let nextLevelExp = progressionData
-				.map(({ exp }) => Number(exp))
-				.filter(exp => Number.isFinite(exp) && exp > characterInfoData[0].exp)
-				.reduce(
-					(closest, exp) => closest === undefined || exp < closest ? exp : closest,
-					undefined
-				);
-			setToLvlup(nextLevelExp === undefined ? 0 : nextLevelExp - characterInfoData[0].exp);
+			const nextLevel = Number(characterInfoData[0].lvl) + 1;
+			const nextLevelExp = progressionData?.find(({ lvl }) => Number(lvl) === nextLevel)?.exp;
+			const remainingExp = Number(nextLevelExp?.trim() || NaN) - Number(characterInfoData[0].exp?.trim() || NaN);
+			setToLvlup(
+				Number.isFinite(remainingExp)
+					? Math.max(0, remainingExp)
+					: null
+			);
 
 			// получение данных для описания
 			if (characterInfoData[0].img_vk) {

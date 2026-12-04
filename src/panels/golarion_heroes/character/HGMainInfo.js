@@ -35,8 +35,7 @@ const HGMainInfo = ({ charName, gold, experience, level, multiclass, to_lvlup, o
                         Опыта до {level && (parseInt(level, 10) + 1)} {!level && (" ??? ")} ур.
                     </Header>
                     <SimpleCell before={<Icon28HourglassErrorBadgeOutline width={24} height={24} />}>
-                        {experience && level && (to_lvlup + " ед.")}
-                        {(!experience || !level) && (" ??? ")}
+                        {to_lvlup === null ? "—" : to_lvlup + " ед."}
                     </SimpleCell>
                 </Card>
             </CardGrid>

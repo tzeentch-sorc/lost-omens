@@ -16,8 +16,8 @@ const HGRequestsWall = ({ requests }) => {
         'Отклонено': STATUS.REJECTED,
     };
 
-    const oldR = requests.filter(e => e.new == "FALSE");
-    const newR = requests.filter(e => e.new == "TRUE");
+    const oldR = requests.filter(e => e.new !== "TRUE");
+    const newR = requests.filter(e => e.new === "TRUE");
 
     const requestIds = useRef(new WeakMap());
 

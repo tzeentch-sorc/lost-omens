@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
     Panel, Group, PanelHeaderBack, PanelHeader,
-    ScreenSpinner, SplitCol, SplitLayout   
+    ScreenSpinner, SplitCol, SplitLayout
 } from '@vkontakte/vkui';
 import { useSearchParams, useRouteNavigator } from '@vkontakte/vk-mini-apps-router';
 
@@ -23,8 +23,8 @@ import TransactionsPlaceholder from '../../common/placeholders/TransactionsPlace
 const HGRequests = () => {
 
     const routeNavigator = useRouteNavigator();
-    const [params, setParams] = useSearchParams();
-    const [popout, setPopout] = useState(<ScreenSpinner />)
+    const [params] = useSearchParams();
+    const [isLoading, setIsLoading] = useState(true);
 
     const [selected, setSelected] = React.useState('transactions');
 
@@ -92,11 +92,8 @@ const HGRequests = () => {
             logger.log("announcements data", announcementsData);
 
             setAnnouncements(announcementsData);
-
-            setPopout(<ScreenSpinner state="done">Успешно</ScreenSpinner>);
-            setTimeout(() => setPopout(null), 1000);
         }
-        fetchData().catch(console.error);
+        fetchData().catch(console.error).finally(() => setIsLoading(false));
 	}, []);
 
     return (
@@ -104,14 +101,14 @@ const HGRequests = () => {
             <PanelHeader before={<PanelHeaderBack onClick={() => routeNavigator.replace(HGCharacter, { keepSearchParams: true })} />}>
                 <Marquee text={`Заявки`} speed={5} repeat={2} rightPadding={70} />
             </PanelHeader>
-            <SplitLayout>
+            <SplitLayout popout={isLoading ? <ScreenSpinner /> : undefined}>
                 <SplitCol>
                     <Group mode='card'>
                         <HGRequestsTabPanel
                             selected={selected}
                             setSelected={setSelected}
                         />
-                        {renderSelectedTab()}
+                        {!isLoading && renderSelectedTab()}
                     </Group>
                 </SplitCol>
             </SplitLayout>
