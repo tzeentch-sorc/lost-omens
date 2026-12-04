@@ -50,8 +50,7 @@ const HGRequests = () => {
         switch (selected) {
             case 'transactions':
                 return hasTransactions() ? (
-                    //<HGTransactionsWall transactions={transactions}/>
-                    <TransactionsPlaceholder text="Зато не обанкротился (пока)" />
+                    <HGTransactionsWall transactions={transactions} charName={charName} />
                 ) : (
                     <TransactionsPlaceholder text="Зато не обанкротился (пока)" />
                 );
@@ -77,12 +76,11 @@ const HGRequests = () => {
             //попытка получить через spreadsheetApp
 
             //получение транзакций
-            /*
             let transactionsData = await HGTransactionsSettings.getFilteredQuery("name", charName);
             logger.log("transactions data", transactionsData);
 
             setTransactions(transactionsData);
-            */
+            
             //получение левелапов
             let lvlupsData = await HGRequestsSettings.getFilteredQuery("name", charName);
             logger.log("lvlups data", lvlupsData);

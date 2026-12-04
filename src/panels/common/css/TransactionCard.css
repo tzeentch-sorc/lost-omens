@@ -1,0 +1,68 @@
+.transaction-card__group {
+    display: grid;
+    gap: 3px;
+}
+
+.transaction-card__group + .transaction-card__group {
+    border-top: 1px solid var(--vkui--color_separator_primary);
+    padding-top: 8px;
+}
+
+.transaction-card__incoming,
+.transaction-card__outgoing,
+.transaction-card__route {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.transaction-card__incoming {
+    color: var(--vkui--color_text_positive);
+}
+
+.transaction-card__outgoing {
+    color: var(--vkui--color_text_negative);
+}
+
+.transaction-card__transfer-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+}
+
+.transaction-card__route {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) max-content minmax(0, max-content);
+    inline-size: max-content;
+    max-inline-size: 100%;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.transaction-card__participant {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--vkui--color_background_secondary);
+    overflow-wrap: break-word;
+}
+
+.transaction-card__arrow {
+    color: var(--vkui--color_text_secondary);
+}
+
+.transaction-card__items {
+    display: grid;
+    gap: 2px;
+}
+
+.transaction-card__transfer-items {
+    border-inline-start: 1px solid var(--vkui--color_separator_primary);
+    margin-inline-start: 8px;
+    padding-inline-start: 10px;
+}
+
+.transaction-card__quantity {
+    color: var(--vkui--color_text_secondary);
+    white-space: nowrap;
+}

@@ -4,34 +4,6 @@ import {
 } from '@vkontakte/vkui';
 import '../../common/css/RequestCard.css';
 
-function readRequestField(value) {
-    if (typeof value !== 'string' || !value.trim()) return value;
-
-    try {
-        return JSON.parse(value);
-    } catch {
-        return value;
-    }
-}
-
-function formatChoice(value) {
-    if (Array.isArray(value)) {
-        return value.map(formatChoice).filter(Boolean).join(', ');
-    }
-    if (value && typeof value === 'object') {
-        return Object.entries(value)
-            .map(([label, choice]) => {
-                const text = formatChoice(choice);
-                return text && `${label}: ${text}`;
-            })
-            .filter(Boolean)
-            .join(', ');
-    }
-
-    const text = String(value ?? '').trim();
-    return text.toLowerCase() === 'none' ? '' : text;
-}
-
 const HGRequestsWall = ({ requests }) => {
 
     const STATUS = {
@@ -58,6 +30,34 @@ const HGRequestsWall = ({ requests }) => {
         }
 
         return id;
+    }
+
+    function readRequestField(value) {
+        if (typeof value !== 'string' || !value.trim()) return value;
+
+        try {
+            return JSON.parse(value);
+        } catch {
+            return value;
+        }
+    }
+
+    function formatChoice(value) {
+        if (Array.isArray(value)) {
+            return value.map(formatChoice).filter(Boolean).join(', ');
+        }
+        if (value && typeof value === 'object') {
+            return Object.entries(value)
+                .map(([label, choice]) => {
+                    const text = formatChoice(choice);
+                    return text && `${label}: ${text}`;
+                })
+                .filter(Boolean)
+                .join(', ');
+        }
+
+        const text = String(value ?? '').trim();
+        return text.toLowerCase() === 'none' ? '' : text;
     }
 
     function formLvlupDescription(element) {
