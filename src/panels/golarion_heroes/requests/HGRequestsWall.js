@@ -1,9 +1,38 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import {
-    Group, CardGrid, ContentCard, ContentBadge, Separator, Spacing
+    CardGrid, ContentCard, ContentBadge, Separator, Spacing
 } from '@vkontakte/vkui';
+import '../../common/css/RequestCard.css';
 
-const HGTransactionsWall = ({ transactions }) => {
+function readRequestField(value) {
+    if (typeof value !== 'string' || !value.trim()) return value;
+
+    try {
+        return JSON.parse(value);
+    } catch {
+        return value;
+    }
+}
+
+function formatChoice(value) {
+    if (Array.isArray(value)) {
+        return value.map(formatChoice).filter(Boolean).join(', ');
+    }
+    if (value && typeof value === 'object') {
+        return Object.entries(value)
+            .map(([label, choice]) => {
+                const text = formatChoice(choice);
+                return text && `${label}: ${text}`;
+            })
+            .filter(Boolean)
+            .join(', ');
+    }
+
+    const text = String(value ?? '').trim();
+    return text.toLowerCase() === 'none' ? '' : text;
+}
+
+const HGRequestsWall = ({ requests }) => {
 
     const STATUS = {
         REJECTED: 'Отклонено',
@@ -11,20 +40,83 @@ const HGTransactionsWall = ({ transactions }) => {
         PENDING: 'На рассмотрении'
     };
     const STATUS_BY_VALUE = {
-        'Одобрено': STATUS.APPROVED,
-        'Нет': STATUS.REJECTED,
+        'Утверждено': STATUS.APPROVED,
+        'Отклонено': STATUS.REJECTED,
     };
 
-    const oldT = transactions.filter(e => e.new == "FALSE");
-    const newT = transactions.filter(e => e.new == "TRUE");
+    const oldR = requests.filter(e => e.new == "FALSE");
+    const newR = requests.filter(e => e.new == "TRUE");
 
-    function createTransactionCard(element) {
+    const requestIds = useRef(new WeakMap());
+
+    function getRequestKey(request) {
+        let id = requestIds.current.get(request);
+
+        if (!id) {
+            id = crypto.randomUUID();
+            requestIds.current.set(request, id);
+        }
+
+        return id;
+    }
+
+    function formLvlupDescription(element) {
+        const features = readRequestField(element.features);
+        const spells = readRequestField(element.spells);
+        const spellLevels = Array.isArray(spells?.levels) ? spells.levels : [];
+        const spellRows = spellLevels.map(level => {
+            const count = formatChoice(level?.count).replace(/\/-$/, '/−');
+            const choices = formatChoice(level?.choices);
+            if (!count && !choices) return null;
+
+            const label = [level.level == null ? '' : `${level.level} ур.`, count]
+                .filter(Boolean).join(' · ');
+            return [label, choices].filter(Boolean).join(' — ');
+        }).filter(Boolean);
+        const hp = formatChoice(element.hp_rolled);
+        const favoredBonus = formatChoice(element.fav);
+        const rows = [
+            ['Характеристика', formatChoice(element.increase)],
+            ['Черты', formatChoice(features?.feats)],
+            ['Особенности класса', formatChoice(features?.classFeatures)],
+            ['Особенности', typeof features === 'string' ? formatChoice(features) : ''],
+            ['Навыки', formatChoice(element.skills)],
+            ['Переобучение', formatChoice(readRequestField(element.retrain)).replace(/\s*->\s*/g, ' → ')],
+            [<>Заклинания <span className="request-card-details__hint">известно / в день</span></>, spellRows.join('\n'), 'spell-levels'],
+            ['Заклинания', Array.isArray(spells?.levels) ? '' : formatChoice(spells)],
+            ['Замена заклинания', formatChoice(element.spells_retrained).replace(/\s*->\s*/g, ' → ')],
+        ].filter(([, text]) => text);
+
+        if (!hp && !favoredBonus && !rows.length) return null;
+
+        return (
+            <span className="request-card-details">
+                {(hp || favoredBonus) && (
+                    <span className="request-card-details__summary">
+                        {hp && <span className="request-card-details__stat"><span className="request-card-details__label">HP</span> {hp}</span>}
+                        {favoredBonus && (
+                            <span className="request-card-details__stat">
+                                <span className="request-card-details__label">Бонус класса</span> {favoredBonus}
+                            </span>
+                        )}
+                    </span>
+                )}
+                {rows.map(([label, text, key = label]) => (
+                    <span key={key} className="request-card-details__row">
+                        <span className="request-card-details__label">{label}</span>
+                        <span className="request-card-details__value">{text}</span>
+                    </span>
+                ))}
+            </span>
+        );
+    }
+    function createRequestCard(element) {
         if (element.count === 0) return null;
         let mode = "plain";
         let appearance = "neutral";
 
         // normalize status: use PENDING for any unknown value
-        const status = STATUS_BY_VALUE[element.approved] ?? STATUS.PENDING;
+        const status = STATUS_BY_VALUE[element.status] ?? STATUS.PENDING;
 
         switch (status) {
             case STATUS.REJECTED:
@@ -44,10 +136,10 @@ const HGTransactionsWall = ({ transactions }) => {
 
         return (
             <ContentCard
-                key={element.activity + element.name + element.money + element.rep}
-                overTitle={element.rep}
-                title={`Изменение золота: ${element.money}gc`}
-                description={element.activity}
+                key={getRequestKey(element)}
+                overTitle={element.note}
+                title={element.class}
+                description={formLvlupDescription(element)}
                 caption={<><ContentBadge
                     size="s"
                     appearance={appearance}
@@ -61,14 +153,14 @@ const HGTransactionsWall = ({ transactions }) => {
     return (
 
         <>
-            {newT.length > 0 && <CardGrid size="l">{newT.map(createTransactionCard)}</CardGrid>}
+            {newR.length > 0 && <CardGrid size="l">{newR.map(createRequestCard)}</CardGrid>}
 
-            {oldT.length > 0 && newT.length > 0 && <><Spacing size={12} /> <Separator /> <Spacing size={12} /></>}
+            {oldR.length > 0 && newR.length > 0 && <><Spacing size={12} /> <Separator /> <Spacing size={12} /></>}
 
-            {oldT.length > 0 && <CardGrid size="l">{oldT.map(createTransactionCard)}</CardGrid>}
+            {oldR.length > 0 && <CardGrid size="l">{oldR.map(createRequestCard)}</CardGrid>}
         </>
     );
 
 
 }
-export default HGTransactionsWall;
+export default HGRequestsWall;

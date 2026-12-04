@@ -57,8 +57,7 @@ const HGRequests = () => {
                 );
             case 'lvlup':
                 return hasLvlups() ? (
-                    //<HGRequestsWall requests={requests}/>
-                    <TransactionsPlaceholder text="Зато не обанкротился (пока)" />
+                    <HGRequestsWall requests={lvlups}/>
                 ) : (
                     <TransactionsPlaceholder text="Зато не обанкротился (пока)" />
                 );
@@ -83,12 +82,12 @@ const HGRequests = () => {
             logger.log("transactions data", transactionsData);
 
             setTransactions(transactionsData);
-
+            */
             //получение левелапов
             let lvlupsData = await HGRequestsSettings.getFilteredQuery("name", charName);
             logger.log("lvlups data", lvlupsData);
 
-            setLvlups(lvlupsData);*/
+            setLvlups(lvlupsData);
 
             //получение объявлений
             let announcementsData = await HGAnnouncementsSettings.getFilteredQuery("name", charName);
